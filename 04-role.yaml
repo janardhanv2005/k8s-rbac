@@ -17,8 +17,8 @@ metadata:
   name: roboshop-junior
 rules:
 - apiGroups: [""] # "" indicates the core API group
-  resources: ["pods", "services"]
+  resources: ["pods", "services", "configmaps"]
   verbs: ["get", "watch", "list", "create"]
 - apiGroups: ["apps"] # "" indicates the core API group
-  resources: ["deployment"]
-  verbs: ["get", "watch", "list", "create"]
+  resources: ["deployments"]
+  verbs: ["get", "watch", "list"]
