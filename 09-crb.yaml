@@ -1,11 +1,11 @@
 apiVersion: rbac.authorization.k8s.io/v1
-# This cluster role binding allows anyone in the "manager" group to read secrets in any namespace.
+# Binds the Kubernetes group from 07-ae.yaml to the ClusterRole in 08-cluster-role.yaml.
 kind: ClusterRoleBinding
 metadata:
   name: roboshop-trainee
 subjects:
 - kind: Group
-  name: roboshop-trainee # Name is case sensitive
+  name: roboshop-eks-trainee # Must match the access entry's kubernetesGroups value.
   apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: ClusterRole
