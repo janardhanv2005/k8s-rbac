@@ -1,6 +1,5 @@
 apiVersion: rbac.authorization.k8s.io/v1
-# This role binding allows "jane" to read pods in the "default" namespace.
-# You need to already have a Role named "pod-reader" in that namespace.
+# Binds the Kubernetes user "ramesh" to the pod-reader Role in roboshop.
 kind: RoleBinding
 metadata:
   name: roboshop-pod-reader
@@ -19,8 +18,9 @@ roleRef:
 ---
 
 apiVersion: rbac.authorization.k8s.io/v1
-# This role binding allows "jane" to read pods in the "default" namespace.
-# You need to already have a Role named "pod-reader" in that namespace.
+# The subject group must match a kubernetesGroups value in 07-ae.yaml.
+# roleRef.name must match the Kubernetes Role metadata.name in 04-role.yaml.
+# metadata.name below is only the name of this RoleBinding object.
 kind: RoleBinding
 metadata:
   name: roboshop-trainee
@@ -28,10 +28,10 @@ metadata:
 subjects:
 # You can specify more than one "subject"
 - kind: Group
-  name: roboshop-trainee # "name" is case sensitive
+  name: roboshop-eks-trainee # Kubernetes group mapped from the IAM role in 07-ae.yaml
   apiGroup: rbac.authorization.k8s.io
 roleRef:
   # "roleRef" specifies the binding to a Role / ClusterRole
   kind: Role #this must be Role or ClusterRole
-  name: roboshop-eks-trainee # this must match the name of the Role or ClusterRole you wish to bind to
+  name: roboshop-trainee # this must match the name of the Role or ClusterRole you wish to bind to
   apiGroup: rbac.authorization.k8s.io

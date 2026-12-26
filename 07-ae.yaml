@@ -11,11 +11,11 @@ accessConfig:
   bootstrapClusterCreatorAdminPermissions: false # default is true
   authenticationMode: API_AND_CONFIG_MAP
   accessEntries:
-  #IAM Role
+  # principalARN is the AWS IAM role; kubernetesGroups is a Kubernetes RBAC group.
     - principalARN: arn:aws:iam::581759697167:role/roboshop-eks-trainee
-      type: STANDARD # optional Type
-      kubernetesGroups: # optional Kubernetes groups
-        - roboshop-trainee # groups can used to give permissions via RBAC
+      type: STANDARD
+      kubernetesGroups:
+        - roboshop-eks-trainee # Must match the Group subject in 05-rolebinding.yaml.
     - principalARN: arn:aws:iam::581759697167:user/ramesh
-      type: STANDARD # optional Type
-      kubernetesUsername: ramesh # groups can used to give permissions via RBAC
+      type: STANDARD
+      kubernetesUsername: ramesh # Kubernetes username; RBAC can bind to this as a User.

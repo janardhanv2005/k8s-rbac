@@ -2,6 +2,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   namespace: roboshop
+  # Kubernetes Role name; referenced by roleRef.name in 05-rolebinding.yaml.
   name: roboshop-pod-reader
 rules:
 - apiGroups: [""] # "" indicates the core API group
@@ -14,6 +15,7 @@ apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
   namespace: roboshop
+  # Kubernetes permissions object; this is not the AWS IAM role.
   name: roboshop-trainee
 rules:
 - apiGroups: [""] # "" indicates the core API group
